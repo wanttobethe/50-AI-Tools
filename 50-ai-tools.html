@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Best AI Tools 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080B14;
+    --surface: #0E1220;
+    --card: #131826;
+    --border: rgba(255,255,255,0.07);
+    --text: #F0F2FF;
+    --muted: #7B85A3;
+    --photo: #FF6B6B;
+    --photo-glow: rgba(255,107,107,0.12);
+    --photo-dim: rgba(255,107,107,0.2);
+    --video: #A78BFA;
+    --video-glow: rgba(167,139,250,0.12);
+    --video-dim: rgba(167,139,250,0.2);
+    --design: #34D399;
+    --design-glow: rgba(52,211,153,0.12);
+    --design-dim: rgba(52,211,153,0.2);
+    --music: #FCD34D;
+    --music-glow: rgba(252,211,77,0.12);
+    --music-dim: rgba(252,211,77,0.2);
+    --code: #38BDF8;
+    --code-glow: rgba(56,189,248,0.12);
+    --code-dim: rgba(56,189,248,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 100px 24px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(167,139,250,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(167,139,250,0.12);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: #A78BFA;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #A78BFA 0%, #FF6B6B 50%, #FCD34D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NAV PILLS */
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .pill:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+  .pill.photo:hover { background: var(--photo-glow); border-color: var(--photo); color: var(--photo); }
+  .pill.video:hover { background: var(--video-glow); border-color: var(--video); color: var(--video); }
+  .pill.design:hover { background: var(--design-glow); border-color: var(--design); color: var(--design); }
+  .pill.music:hover { background: var(--music-glow); border-color: var(--music); color: var(--music); }
+  .pill.code:hover { background: var(--code-glow); border-color: var(--code); color: var(--code); }
+
+  /* MAIN */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .section-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 18px 18px 0 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .pricing {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .free { background: rgba(52,211,153,0.12); color: #34D399; border: 1px solid rgba(52,211,153,0.25); }
+  .freemium { background: rgba(252,211,77,0.1); color: #FCD34D; border: 1px solid rgba(252,211,77,0.25); }
+  .paid { background: rgba(167,139,250,0.1); color: #A78BFA; border: 1px solid rgba(167,139,250,0.25); }
+
+  .tool-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    flex: 1;
+    font-weight: 300;
+  }
+
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .tool-link:hover {
+    color: var(--text);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .tool-link svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0.6;
+  }
+
+  /* NICHE COLORS */
+  .photo .card:hover { border-color: rgba(255,107,107,0.3); box-shadow: 0 8px 32px rgba(255,107,107,0.08); }
+  .photo .card::before { background: var(--photo); }
+  .photo .section-title { color: var(--photo); }
+  .photo .section-icon { background: var(--photo-glow); border: 1px solid var(--photo-dim); }
+  .photo .tool-link:hover { color: var(--photo); border-color: rgba(255,107,107,0.4); }
+
+  .video .card:hover { border-color: rgba(167,139,250,0.3); box-shadow: 0 8px 32px rgba(167,139,250,0.08); }
+  .video .card::before { background: var(--video); }
+  .video .section-title { color: var(--video); }
+  .video .section-icon { background: var(--video-glow); border: 1px solid var(--video-dim); }
+  .video .tool-link:hover { color: var(--video); border-color: rgba(167,139,250,0.4); }
+
+  .design .card:hover { border-color: rgba(52,211,153,0.3); box-shadow: 0 8px 32px rgba(52,211,153,0.08); }
+  .design .card::before { background: var(--design); }
+  .design .section-title { color: var(--design); }
+  .design .section-icon { background: var(--design-glow); border: 1px solid var(--design-dim); }
+  .design .tool-link:hover { color: var(--design); border-color: rgba(52,211,153,0.4); }
+
+  .music .card:hover { border-color: rgba(252,211,77,0.3); box-shadow: 0 8px 32px rgba(252,211,77,0.08); }
+  .music .card::before { background: var(--music); }
+  .music .section-title { color: var(--music); }
+  .music .section-icon { background: var(--music-glow); border: 1px solid var(--music-dim); }
+  .music .tool-link:hover { color: var(--music); border-color: rgba(252,211,77,0.4); }
+
+  .code .card:hover { border-color: rgba(56,189,248,0.3); box-shadow: 0 8px 32px rgba(56,189,248,0.08); }
+  .code .card::before { background: var(--code); }
+  .code .section-title { color: var(--code); }
+  .code .section-icon { background: var(--code-glow); border: 1px solid var(--code-dim); }
+  .code .tool-link:hover { color: var(--code); border-color: rgba(56,189,248,0.4); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px 60px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 70px 20px 60px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* SCROLL ANIMATION */
+  .section {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="badge">✦ Curated 2026 Edition</div>
+  <h1>50 Best <span>AI Tools</span><br>You Need Now</h1>
+  <p>Handpicked across 5 niches. Free, Freemium & Paid options./p>
+  <nav class="nav-pills">
+    <a href="#photo" class="pill photo">📸 Photo Editing</a>
+    <a href="#video" class="pill video">🎬 Video Editing</a>
+    <a href="#design" class="pill design">🎨 Graphic Design</a>
+    <a href="#music" class="pill music">🎵 Music & Audio</a>
+    <a href="#code" class="pill code">💻 AI Coding</a>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ======================== PHOTO ======================== -->
+  <section class="section photo" id="photo">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="section-icon">📸</div>
+        <div>
+          <div class="section-title">Photo Editing</div>
+        </div>
+      </div>
+      <div class="section-count">10 Tools</div>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Adobe Firefly</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Adobe's generative AI for photo editing — remove objects, expand backgrounds, and generate fills directly inside Photoshop with text prompts.</p>
+        <a href="https://firefly.adobe.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Luminar Neo</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">Sky replacement, portrait skin retouch, and background blur powered by AI — designed for photographers who want results in seconds, not hours.</p>
+        <a href="https://skylum.com/luminar-neo" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Clipdrop</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Remove backgrounds, erase objects, upscale images, and relight portraits — a powerful all-in-one AI photo suite by Stability AI.</p>
+        <a href="https://clipdrop.co" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Midjourney</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">The gold standard for AI image generation — create photorealistic portraits, concept art, and stylized visuals with simple text prompts.</p>
+        <a href="https://midjourney.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Remove.bg</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The fastest background remover on the internet — upload a photo, get a clean cutout in seconds. Zero effort, near-perfect results every time.</p>
+        <a href="https://remove.bg" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Topaz Photo AI</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">Upscale photos up to 6x, sharpen blurry shots, and reduce noise — all with AI trained on millions of real images for stunning detail recovery.</p>
+        <a href="https://topazlabs.com/topaz-photo-ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Fotor AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI-powered photo editor with face retouching, object removal, and image enhancement. Super beginner-friendly with a clean browser-based interface.</p>
+        <a href="https://fotor.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Lensa AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Transform selfies into stunning AI avatars, art styles, and magic portraits. The viral photo app that went global — still one of the best for portraits.</p>
+        <a href="https://prisma-ai.com/lensa" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Picsart AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI photo editor loved by Gen Z creators — generate images, apply filters, edit backgrounds, and create social-ready content all inside one app.</p>
+        <a href="https://picsart.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Leonardo AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate ultra-detailed AI images and edit photos with advanced prompting, style presets, and custom model training. A serious Midjourney alternative.</p>
+        <a href="https://leonardo.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================== VIDEO ======================== -->
+  <section class="section video" id="video">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="section-icon">🎬</div>
+        <div>
+          <div class="section-title">Video Editing</div>
+        </div>
+      </div>
+      <div class="section-count">10 Tools</div>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Runway ML</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The most advanced AI video editor on the market — generate video from text, remove backgrounds in real-time, and edit with AI-powered precision.</p>
+        <a href="https://runwayml.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">CapCut AI</div>
+          <span class="pricing free">Free</span>
+        </div>
+        <p class="tool-desc">The #1 video editor for TikTok and Reels creators — auto captions, AI effects, background removal, and smart templates. Free and insanely powerful.</p>
+        <a href="https://capcut.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Sora by OpenAI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">OpenAI's text-to-video model that generates cinematic, hyper-realistic video clips from text prompts. The most talked-about video AI of the decade.</p>
+        <a href="https://sora.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Descript</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Edit video by editing the transcript — delete words on the page, delete the footage. AI voice cloning, filler word removal, and studio-quality overdub.</p>
+        <a href="https://descript.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Pika Labs</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate and animate videos from images or text — loved by creators for adding motion to still art, memes, and product visuals with cinematic results.</p>
+        <a href="https://pika.art" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Synthesia</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">Create professional talking-head AI avatar videos without a camera. Type your script, pick an avatar, and get a polished video in minutes.</p>
+        <a href="https://synthesia.io" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Topaz Video AI</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">Upscale old or low-res videos to 4K, stabilize shaky footage, and remove grain — industry-trusted by studios and YouTube creators alike.</p>
+        <a href="https://topazlabs.com/topaz-video-ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">HeyGen</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Create AI avatar videos with your voice cloned in 30+ languages. Perfect for YouTube creators, educators, and brand videos without studio costs.</p>
+        <a href="https://heygen.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Captions AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Auto-generate animated captions for your videos, clean up eye contact, and enhance audio with AI — the go-to tool for Instagram Reels creators.</p>
+        <a href="https://captions.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Kling AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Chinese-made text-to-video AI that rivals Sora — generates hyper-realistic 2-minute clips with physics-accurate motion. Now available globally.</p>
+        <a href="https://klingai.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================== DESIGN ======================== -->
+  <section class="section design" id="design">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="section-icon">🎨</div>
+        <div>
+          <div class="section-title">Graphic Design</div>
+        </div>
+      </div>
+      <div class="section-count">10 Tools</div>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Canva AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The world's most popular design tool now with AI text-to-image, Magic Resize, background remover, and AI presentation builder. Essential for everyone.</p>
+        <a href="https://canva.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Adobe Express AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Adobe's fast-track design app with Firefly AI built in — generate images, animate text, create social posts and branded content in minutes.</p>
+        <a href="https://adobe.com/express" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Looka</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">AI logo generator and brand kit builder — create a full brand identity (logo, colors, fonts, business cards) in minutes without any design skills.</p>
+        <a href="https://looka.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Figma AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The designer's go-to tool now with AI — auto-layout, AI-generated components, first drafts from prompts, and smart design suggestions built right in.</p>
+        <a href="https://figma.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Recraft AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate consistent brand illustrations, icons, and vector assets with AI — one of the only tools that truly understands graphic design needs.</p>
+        <a href="https://recraft.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Ideogram AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The best AI image generator for text in images — logos, posters, and typographic designs look clean and legible. Beats Midjourney for text rendering.</p>
+        <a href="https://ideogram.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Krea AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Real-time AI canvas where your sketches turn into visuals as you draw — enhanced upscaling, live generation, and product mockup tools all in one place.</p>
+        <a href="https://krea.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Autodraw by Google</div>
+          <span class="pricing free">Free</span>
+        </div>
+        <p class="tool-desc">Draw a rough sketch and Google's AI instantly suggests clean, professional vector icons. Completely free — great for quick diagrams and presentations.</p>
+        <a href="https://autodraw.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Uizard</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Turn a screenshot or wireframe sketch into a polished UI design instantly — AI-powered prototyping for apps and websites without needing Figma skills.</p>
+        <a href="https://uizard.io" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Galileo AI</div>
+          <span class="pricing paid">Paid</span>
+        </div>
+        <p class="tool-desc">Generate full UI screens from a single text prompt — Galileo AI creates production-ready app designs in seconds for developers and startup founders.</p>
+        <a href="https://usegalileo.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================== MUSIC ======================== -->
+  <section class="section music" id="music">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="section-icon">🎵</div>
+        <div>
+          <div class="section-title">Music & Audio Creation</div>
+        </div>
+      </div>
+      <div class="section-count">10 Tools</div>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Suno AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Type any description and get a full original song — with vocals, instruments, and production. The most viral AI music tool of 2024 and still going strong.</p>
+        <a href="https://suno.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Udio</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate studio-quality songs with full lyrics and polished production from a text prompt. Suno's biggest rival with an impressive range of genres and styles.</p>
+        <a href="https://udio.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">ElevenLabs</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Best-in-class AI voice cloning and text-to-speech — clone any voice in 30 seconds, create podcasts, audiobooks, or dub content into 29 languages.</p>
+        <a href="https://elevenlabs.io" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Soundraw</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate royalty-free background music for videos, streams, and content — set the mood, length, and tempo. No copyright headaches ever again.</p>
+        <a href="https://soundraw.io" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Loudly</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI music generator with 170,000+ stems and customizable tracks — great for content creators who need unique background music that fits their exact vibe.</p>
+        <a href="https://loudly.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Adobe Podcast AI</div>
+          <span class="pricing free">Free</span>
+        </div>
+        <p class="tool-desc">Make your voice sound like it was recorded in a professional studio — Adobe's free AI tool removes background noise and enhances audio quality instantly.</p>
+        <a href="https://podcast.adobe.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Mubert</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate AI music tracks for any mood, activity, or content format — render music via text prompt and get copyright-safe audio for streaming and YouTube.</p>
+        <a href="https://mubert.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Lalal.ai</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Separate vocals, drums, bass, piano, and instruments from any song with AI — stems for remixing, karaoke, or music production. 90%+ accuracy guaranteed.</p>
+        <a href="https://lalal.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Boomy</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Create and release original AI music tracks to Spotify, Apple Music, and TikTok — earn royalties from AI songs you generate in seconds. No skills needed.</p>
+        <a href="https://boomy.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Aiva</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI composer that creates orchestral, cinematic, and ambient music — used by game developers, filmmakers, and YouTubers for original background scores.</p>
+        <a href="https://aiva.ai" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================== CODE ======================== -->
+  <section class="section code" id="code">
+    <div class="section-header">
+      <div class="section-label">
+        <div class="section-icon">💻</div>
+        <div>
+          <div class="section-title">AI Coding & Dev Tools</div>
+        </div>
+      </div>
+      <div class="section-count">10 Tools</div>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">GitHub Copilot</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">The world's most popular AI coding assistant — autocompletes code, writes functions, explains bugs, and generates tests right inside VS Code and JetBrains.</p>
+        <a href="https://github.com/features/copilot" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Cursor</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI-first code editor that understands your entire codebase — chat with your repo, edit with natural language, and build full features from a single prompt.</p>
+        <a href="https://cursor.sh" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Replit AI</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Build, run, and deploy apps in the browser — Replit's AI agent writes code from prompts and beginners ship real products in hours, not months.</p>
+        <a href="https://replit.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">v0 by Vercel</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Generate full React UI components and pages from text prompts — v0 produces production-ready code with Tailwind CSS that drops straight into your project.</p>
+        <a href="https://v0.dev" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Bolt.new</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Full-stack AI app builder in the browser — describe your app, Bolt writes every file, installs packages, and deploys it live. No local setup needed at all.</p>
+        <a href="https://bolt.new" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Tabnine</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">AI code completion with a privacy-first approach — runs locally or on private cloud, supports 30+ languages, and learns your team's coding style over time.</p>
+        <a href="https://tabnine.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Lovable.dev</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Chat your way to a full web app — Lovable builds React frontends and Supabase backends from prompts, turning ideas into deployed products in minutes.</p>
+        <a href="https://lovable.dev" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Claude Code</div>
+          <span class="pricing freemium">Freemium</span>
+        </div>
+        <p class="tool-desc">Anthropic's agentic coding tool that works inside your terminal — reads your files, runs commands, fixes bugs, and builds features across your whole repo.</p>
+        <a href="https://claude.ai/code" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Codeium</div>
+          <span class="pricing free">Free</span>
+        </div>
+        <p class="tool-desc">A completely free Copilot alternative with chat, autocomplete, and search across 70+ languages and 40+ editors. No credit card, no limits for individual devs.</p>
+        <a href="https://codeium.com" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="tool-name">Pieces for Devs</div>
+          <span class="pricing free">Free</span>
+        </div>
+        <p class="tool-desc">AI-powered code snippet manager with context memory — it saves, organizes, and retrieves your snippets intelligently across IDE, browser, and desktop.</p>
+        <a href="https://pieces.app" class="tool-link" target="_blank">Visit Tool <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Built for creators aged 13–25 · <strong>50 AI Tools · 5 Niches · 2026 Edition</strong></p>
+  <p style="margin-top: 8px; font-size: 12px; opacity: 0.5;">Tools & pricing subject to change · Always verify before purchasing</p>
+</footer>
+
+</body>
+</html>
